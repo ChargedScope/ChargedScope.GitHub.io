@@ -1,1 +1,44 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Rotating Redirect</title>
+</head>
+<body>
+    <p>Redirecting...</p>
+
+    <script>
+        const links = [
+            "https://krillion.io/",
+            "https://fermi.gg/",
+            "https://www.jetpunk.com/daily-trivia",
+            "https://www.nytimes.com/games/wordle/index.html",
+            "https://www.nytimes.com/games/connections"
+        ];
+
+        const today = new Date().toISOString().split("T")[0];
+
+        let storedDate = localStorage.getItem("redirectDate");
+        let visitIndex = parseInt(localStorage.getItem("redirectIndex") || "0", 10);
+
+        // Reset count if it's a new day
+        if (storedDate !== today) {
+            storedDate = today;
+            visitIndex = 0;
+        }
+
+        // Determine destination
+        const destination = links[visitIndex % links.length];
+
+        // Save next index for the next visit
+        localStorage.setItem("redirectDate", today);
+        localStorage.setItem("redirectIndex", visitIndex + 1);
+
+        // Redirect
+        window.location.replace(destination);
+    </script>
+</body>
+
+</html>
